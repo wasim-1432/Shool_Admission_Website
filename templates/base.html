@@ -7,11 +7,16 @@
 
     <title>{% block title %}School Admission System{% endblock %}</title>
 
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
 
     {% block head %}{% endblock %}
 
@@ -21,6 +26,8 @@
 
 <div class="wrapper">
 
+    <!-- Sidebar -->
+
     <div class="sidebar">
 
         <div class="logo">
@@ -28,6 +35,7 @@
         </div>
 
         <ul>
+
             <li>
                 <a href="/">
                     <i class="fa fa-home"></i>
@@ -50,34 +58,6 @@
             </li>
 
             <li>
-                <a class="d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#classesMenu" role="button" aria-expanded="false" aria-controls="classesMenu">
-                    <span>
-                        <i class="fa fa-graduation-cap"></i>
-                        Filter By Class
-                    </span>
-                    <i class="fa fa-chevron-down fa-xs"></i>
-                </a>
-                <div class="collapse bg-dark px-3 rounded" id="classesMenu">
-                    <ul class="list-unstyled pt-2">
-                        <li><a href="/class/Nursery" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Nursery</a></li>
-                        <li><a href="/class/LKG" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>LKG</a></li>
-                        <li><a href="/class/UKG" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>UKG</a></li>
-                        <li><a href="/class/class-1" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 1</a></li>
-                        <li><a href="/class/class-2" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 2</a></li>
-                        <li><a href="/class/class-3" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 3</a></li>
-                        <li><a href="/class/class-4" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 4</a></li>
-                        <li><a href="/class/class-5" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 5</a></li>
-                        <li><a href="/class/class-6" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 6</a></li>
-                        <li><a href="/class/class-7" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 7</a></li>
-                        <li><a href="/class/class-8" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 8</a></li>
-                        <li><a href="/class/class-9" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 9</a></li>
-                        <li><a href="/class/class-10" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 10</a></li>
-                        <li><a href="/class/class-11" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 11</a></li>
-                        <li><a href="/class/class-12" class="py-1 d-block text-white-50 text-decoration-none"><i class="fa fa-circle fa-2xs me-2"></i>Class 12</a></li>
-                    </ul>
-                </div>
-            </li>
-            <li>
                 <a href="#">
                     <i class="fa fa-chart-bar"></i>
                     Reports
@@ -95,22 +75,34 @@
 
     </div>
 
+
+    <!-- Main Content -->
+
     <div class="main-content">
+
+        <!-- Top Navbar -->
 
         <nav class="navbar navbar-light bg-white shadow-sm px-4">
 
             <h4>School Admission System</h4>
 
             <div>
+
                 <i class="fa fa-user-circle fa-2x"></i>
-                <span class="ms-2">Admin</span>
+
+                <span class="ms-2">
+                    Admin
+                </span>
+
             </div>
 
         </nav>
 
+
         <div class="container-fluid mt-4">
 
             {% block body %}
+
             {% endblock %}
 
         </div>
@@ -119,10 +111,13 @@
 
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 {% block scripts %}
+
 {% endblock %}
 
 </body>
 </html>
+
