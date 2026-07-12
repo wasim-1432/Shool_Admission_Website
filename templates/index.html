@@ -1,0 +1,180 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid">
+
+    <!-- Heading -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+            Student Admission Dashboard
+        </h2>
+
+        <a href="/add" class="btn btn-primary">
+            <i class="fa fa-user-plus"></i>
+            Add Student
+        </a>
+
+    </div>
+
+    <!-- Search -->
+
+    <form action="/search" method="POST" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="keyword"
+                class="form-control"
+                placeholder="Search by Name or Mobile">
+
+            <button class="btn btn-success">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <!-- Student Table -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                Student Records
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if students|length < 1 %}
+
+                <div class="alert alert-warning">
+
+                    No Student Found.
+
+                </div>
+
+            {% else %}
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Gender</th>
+
+                    <th>Mobile</th>
+
+                    <th>Class</th>
+
+                    <th>Admission Date</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+
+                        {{ student.id }}
+
+                    </td>
+
+                    <td>
+
+                        {{ student.first_name }}
+                        {{ student.middle_name }}
+                        {{ student.last_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ student.gender }}
+
+                    </td>
+
+                    <td>
+
+                        {{ student.mobile }}
+
+                    </td>
+
+                    <td>
+
+                        {{ student.applying_class }}
+
+                    </td>
+
+                    <td>
+
+                        {{ student.date_created.strftime('%d-%m-%Y') }}
+
+                    </td>
+
+                    <td>
+
+                        <a href="/update/{{ student.id }}"
+                           class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <a href="/delete/{{ student.id }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this student?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
