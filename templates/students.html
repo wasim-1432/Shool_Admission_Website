@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Class {{ class_name }} Students</title>
+{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            📚 Class {{ class_name }} Students
+        </h2>
+
+        <div>
+
+            <a href="/" class="btn btn-secondary">
+                ⬅ Dashboard
+            </a>
+
+            <a href="{{ url_for('print_students', class_name=class_name) }}" 
+                class="btn btn-success" target="_blank">
+                🖨 Print Class
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if students|length < 1 %}
+
+        <div class="alert alert-warning text-center">
+
+            <h4>No Students Found</h4>
+
+        </div>
+
+    {% else %}
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Father</th>
+                <th>Mother</th>
+                <th>Mobile</th>
+                <th>Gender</th>
+                <th>Address</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for student in students %}
+
+            <tr>
+
+                <td>{{ student.id }}</td>
+
+                <td>
+
+                    {{ student.first_name }}
+
+                    {{ student.middle_name }}
+
+                    {{ student.last_name }}
+
+                </td>
+
+                <td>{{ student.father_name }}</td>
+
+                <td>{{ student.mother_name }}</td>
+
+                <td>{{ student.parent_mobile }}</td>
+
+                <td>{{ student.gender }}</td>
+
+                <td>{{ student.city }}</td>
+
+                <td>
+
+                    <a href="/update/{{ student.id }}"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a href="/delete/{{ student.id }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this student?')">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

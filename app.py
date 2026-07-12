@@ -215,6 +215,7 @@ def update(id):
     return render_template("update.html", student=student)
 
 
+
 # =======================
 # Delete Student
 # =======================
@@ -251,6 +252,44 @@ def search():
 
     return render_template("index.html", students=students)
 
+
+# =======================
+# Class Wise Students
+# =======================
+
+@app.route('/class/<class_name>')
+def class_students(class_name):
+    if "user" not in session:
+        return redirect(url_for("login"))
+
+    students = Student.query.filter_by(applying_class=class_name)\
+                    .order_by(Student.first_name.asc()).all()
+    
+    return render_template('students.html', 
+                           students=students, 
+                           class_name=class_name)
+
+
+# =======================
+# Print Class Students
+# =======================
+@app.route('/print/<class_name>')
+def print_students(class_name):
+    students = Student.query.filter_by(applying_class=class_name)\
+                    .order_by(Student.first_name.asc()).all()
+    
+    total_students = len(students)
+    boys = Student.query.filter_by(applying_class=class_name, gender="Male").count()
+    girls = Student.query.filter_by(applying_class=class_name, gender="Female").count()
+
+    return render_template(
+        "print.html",
+        students=students,
+        class_name=class_name,
+        total_students=total_students,
+        boys=boys,
+        girls=girls
+    )
 
 # =======================
 # Create Database

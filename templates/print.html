@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Class {{ class_name }}</title>
+
+<style>
+
+@page{
+
+    size:A4 landscape;
+
+    margin:20px;
+
+}
+
+body{
+
+    font-family:Arial;
+
+}
+
+.header{
+
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+
+}
+
+.logo{
+
+    width: 110px;        /* thoda bada kiya */
+    height: 110px;
+    margin-bottom: 15px; /* logo aur text ke beech space */
+    border-radius: 50%;  /* optional - circular logo ke liye */
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+
+}
+
+.school{
+
+    text-align: center;
+
+}
+
+.school h1{
+
+    margin: 0;
+    font-size: 28px;
+    color: #1e3a8a;
+
+}
+
+.school h3 {
+    margin: 5px 0;
+    font-weight: 500;
+}
+
+.info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:20px;
+
+    margin-bottom:20px;
+
+    font-weight:bold;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table,th,td{
+
+    border:1px solid black;
+
+}
+
+th{
+
+    background:#efefef;
+
+}
+
+th,td{
+
+    padding:8px;
+
+    text-align:center;
+
+}
+
+.footer{
+
+    margin-top:80px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+button{
+
+    padding:10px 20px;
+
+    margin-bottom:20px;
+
+}
+
+@media print{
+
+button{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button onclick="window.print()">
+
+🖨 Print
+
+</button>
+
+<div class="header">
+    <div class="school text-center">
+        <!-- Logo -->
+        <img src="{{ url_for('static', filename='images/logo.webp') }}" 
+             class="logo mb-3" alt="School Logo">
+
+        <!-- School Name -->
+        <h1>SAFA GLOBAL ACADEMY</h1>
+        <h3>Student Admission Register</h3>
+        <h3>Class {{ class_name }}</h3>
+    </div>
+</div>
+
+<div class="info">
+    <div>
+        Print Date : 
+        <script>
+            document.write(new Date().toLocaleDateString('en-IN'))
+        </script>
+    </div>
+    <div>
+        Total Students : {{ total_students }}
+    </div>
+    <div>
+        Boys : {{ boys }}
+    </div>
+    <div>
+        Girls : {{ girls }}
+    </div>
+</div>
+
+<div>
+    Print Date : 
+    <script>
+        document.write(new Date().toLocaleDateString('en-IN'))
+    </script>
+</div>
+
+<script>
+
+document.write(new Date().toLocaleDateString())
+
+</script>
+
+</div>
+
+<div>
+
+Total Students :
+{{ total_students }}
+
+</div>
+
+<div>
+
+Boys :
+{{ boys }}
+
+</div>
+
+<div>
+
+Girls :
+{{ girls }}
+
+</div>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Father</th>
+
+<th>Mother</th>
+
+<th>Gender</th>
+
+<th>Mobile</th>
+
+<th>City</th>
+
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.id }}</td>
+
+<td>
+
+{{ student.first_name }}
+
+{{ student.middle_name }}
+
+{{ student.last_name }}
+
+</td>
+
+<td>{{ student.father_name }}</td>
+
+<td>{{ student.mother_name }}</td>
+
+<td>{{ student.gender }}</td>
+
+<td>{{ student.parent_mobile }}</td>
+
+<td>{{ student.city }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="footer">
+
+<div>
+
+_____________________
+
+<br>
+
+Class Teacher
+
+</div>
+
+<div>
+
+_____________________
+
+<br>
+
+Principal
+
+</div>
+
+</div>
+
+<script>
+
+window.onload=function(){
+
+window.print();
+
+}
+
+</script>
+
+</body>
+
+</html>

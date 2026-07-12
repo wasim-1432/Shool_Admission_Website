@@ -46,6 +46,48 @@ Dashboard
 
     </form>
 
+    <!-- ========================= -->
+<!-- Class Wise Dashboard -->
+<!-- ========================= -->
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">
+        📚 Class Wise Student Records
+    </h2>
+
+    <div class="row">
+
+        {% for i in range(1, 13) %}
+        <div class="col-md-3 col-sm-6 mb-4">
+
+            <div class="card shadow text-center border-primary">
+
+                <div class="card-body">
+
+                    <h3 class="text-primary">
+                        Class {{ i }}
+                    </h3>
+
+                    <p class="text-muted">
+                        View Students of Class {{ i }}
+                    </p>
+
+                    <a href="/class/class-{{ i }}" class="btn btn-primary">
+                        Open Class
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<hr class="my-5">
 
     <!-- Student Table -->
 
